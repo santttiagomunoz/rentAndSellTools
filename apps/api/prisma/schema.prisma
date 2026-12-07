@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENTE
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDIENTE
+  PAGADA
+  ENVIADA
+  CANCELADA
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  nombre       String
+  rol          Role     @default(CLIENTE)
+  createdAt    DateTime @default(now())
+  cart         Cart?
+  orders       Order[]
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  nombre   String
+  slug     String    @unique
+  products Product[]
+}
+
+model Product {
+  id               String         @id @default(uuid())
+  nombre           String
+  slug             String         @unique
+  descripcionCorta String
+  descripcionLarga String         @db.Text
+  precio           Decimal        @db.Decimal(10, 2)
+  stock            Int            @default(0)
+  activo           Boolean        @default(true)
+  attributes       Json           @default("{}")
+  categoryId       String
+  category         Category       @relation(fields: [categoryId], references: [id])
+  images           ProductImage[]
+  cartItems        CartItem[]
+  orderItems       OrderItem[]
+  createdAt        DateTime       @default(now())
+
+  @@index([attributes], type: Gin)
+  @@index([nombre])
+}
+
+model ProductImage {
+  id        String   @id @default(uuid())
+  url       String
+  orden     Int      @default(0)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Cart {
+  id        String     @id @default(uuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String  @id @default(uuid())
+  cartId    String
+  productId String
+  cantidad  Int
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  total     Decimal     @db.Decimal(10, 2)
+  estado    OrderStatus @default(PENDIENTE)
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+}
+
+model OrderItem {
+  id             String  @id @default(uuid())
+  orderId        String
+  productId      String
+  cantidad       Int
+  precioUnitario Decimal @db.Decimal(10, 2)
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product @relation(fields: [productId], references: [id])
+}
