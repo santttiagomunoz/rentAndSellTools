@@ -56,3 +56,33 @@ export interface AdvancedSearchParams extends BasicSearchParams {
   attrs?: Record<string, string>;
   sort?: SortOption;
 }
+
+export interface User {
+  id: string;
+  email: string;
+  nombre: string;
+  rol: string;
+}
+
+export interface AuthResponse {
+  access_token: string;
+  user: User;
+}
+
+export interface CartItem {
+  productId: string;
+  nombre: string;
+  precioUnitario: number;
+  cantidad: number;
+  subtotal: number;
+  stock: number;
+  activo: boolean;
+  imageUrl: string | null;
+}
+
+export interface CartResponse {
+  id: string;
+  items: CartItem[];
+  total: number;
+  itemCount: number;
+}

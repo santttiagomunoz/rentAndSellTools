@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ImageLightbox } from "../components/ImageLightbox";
 import { ProductImage } from "../components/ProductImage";
 import { StockBadge } from "../components/StockBadge";
+import { useAuth } from "../context/AuthContext";
 import { useProduct } from "../hooks/useCatalog";
+import { useAddToCart } from "../hooks/useCart";
 import { ApiError } from "../lib/api";
 import { formatCurrency } from "../lib/format";
 
@@ -37,6 +39,10 @@ function DetailSkeleton() {
 export default function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const productQuery = useProduct(slug);
+  const { isAuthenticated } = useAuth();
+  const addToCart = useAddToCart();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [activeImage, setActiveImage] = useState(0);
   const [expanded, setExpanded] = useState(false);
@@ -55,6 +61,30 @@ export default function ProductDetailPage() {
     setExpanded(false);
     setCartMessage(null);
   }, [product?.id]);
+
+  const handleAddToCart = () => {
+    if (!product) {
+      return;
+    }
+    if (!isAuthenticated) {
+      const redirect = encodeURIComponent(
+        `${location.pathname}${location.search}`,
+      );
+      navigate(`/login?redirect=${redirect}`);
+      return;
+    }
+    setCartMessage(null);
+    addToCart.mutate(
+      { productId: product.id, cantidad: 1 },
+      {
+        onSuccess: () => setCartMessage("Added to cart"),
+        onError: (error) =>
+          setCartMessage(
+            error instanceof Error ? error.message : "Could not add to cart.",
+          ),
+      },
+    );
+  };
 
   if (productQuery.isLoading) {
     return <DetailSkeleton />;
@@ -202,12 +232,15 @@ export default function ProductDetailPage() {
           <div>
             <button
               type="button"
-              onClick={() =>
-                setCartMessage("Cart available in a later module")
-              }
-              className="inline-flex items-center justify-center rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              onClick={handleAddToCart}
+              disabled={product.stock <= 0 || addToCart.isPending}
+              className="inline-flex items-center justify-center rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Add to cart
+              {product.stock <= 0
+                ? "Out of stock"
+                : addToCart.isPending
+                  ? "Adding…"
+                  : "Add to cart"}
             </button>
             {cartMessage && (
               <p role="status" className="mt-2 text-sm text-amber-300">

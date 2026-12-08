@@ -1,9 +1,13 @@
+import { getToken } from "./auth";
 import type {
   AdvancedSearchParams,
+  AuthResponse,
   BasicSearchParams,
+  CartResponse,
   Category,
   Paginated,
   Product,
+  User,
 } from "./types";
 
 // Empty base keeps requests relative, so Vite's dev proxy forwards "/api/*"
@@ -62,6 +66,47 @@ async function request<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+interface RequestOptions {
+  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  body?: unknown;
+  auth?: boolean;
+}
+
+// Reads the token at call time (never captured early) so a fresh login is
+// always reflected without stale closures.
+async function send<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const { method = "GET", body, auth = false } = options;
+
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (auth) {
+    const token = getToken();
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+  }
+
+  const response = await fetch(`${API_BASE}${path}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+
+  if (!response.ok) {
+    // 401 is surfaced as a typed ApiError so callers can react (e.g. logout)
+    // instead of crashing the app.
+    throw new ApiError(await parseErrorMessage(response), response.status);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return (await response.json()) as T;
+}
+
 export function fetchCategories(): Promise<Category[]> {
   return request<Category[]>("/api/categories");
 }
@@ -114,4 +159,66 @@ export function fetchAdvancedSearch(
   }
 
   return request<Paginated<Product>>(`/api/search/advanced${buildQueryString(query)}`);
+}
+
+export function login(email: string, password: string): Promise<AuthResponse> {
+  return send<AuthResponse>("/api/auth/login", {
+    method: "POST",
+    body: { email, password },
+  });
+}
+
+export function register(
+  email: string,
+  nombre: string,
+  password: string,
+): Promise<AuthResponse> {
+  return send<AuthResponse>("/api/auth/register", {
+    method: "POST",
+    body: { email, nombre, password },
+  });
+}
+
+export function me(): Promise<User> {
+  return send<User>("/api/auth/me", { auth: true });
+}
+
+export function getCart(): Promise<CartResponse> {
+  return send<CartResponse>("/api/cart", { auth: true });
+}
+
+export function addCartItem(
+  productId: string,
+  cantidad: number,
+): Promise<CartResponse> {
+  return send<CartResponse>("/api/cart/items", {
+    method: "POST",
+    auth: true,
+    body: { productId, cantidad },
+  });
+}
+
+export function updateCartItem(
+  productId: string,
+  cantidad: number,
+): Promise<CartResponse> {
+  return send<CartResponse>(
+    `/api/cart/items/${encodeURIComponent(productId)}`,
+    {
+      method: "PATCH",
+      auth: true,
+      body: { cantidad },
+    },
+  );
+}
+
+export function removeCartItem(productId: string): Promise<CartResponse> {
+  return send<CartResponse>(
+    `/api/cart/items/${encodeURIComponent(productId)}`,
+    { method: "DELETE", auth: true },
+  );
+}
+
+export function clearCart(): Promise<CartResponse> {
+  return send<CartResponse>("/api/cart", { method: "DELETE", auth: true });
 }
