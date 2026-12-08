@@ -111,6 +111,87 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       categorySlug: "measuring",
       images: ["https://placehold.co/600x400?text=Laser+Measure"],
     },
+    {
+      nombre: "Angle Grinder 900W",
+      slug: "angle-grinder-900w",
+      descripcionCorta: "900W angle grinder with a 115mm disc for cutting and grinding.",
+      descripcionLarga:
+        "A powerful 900W angle grinder with a 115mm disc, adjustable guard, and side handle. Ideal for metal cutting, grinding, and surface preparation.",
+      precio: 74.9,
+      stock: 12,
+      attributes: { power: "900W", disc: "115mm", voltage: "120V" },
+      categorySlug: "power-tools",
+      images: [
+        "https://placehold.co/600x400?text=Angle+Grinder+1",
+        "https://placehold.co/600x400?text=Angle+Grinder+2",
+      ],
+    },
+    {
+      nombre: "Circular Saw 1500W",
+      slug: "circular-saw-1500w",
+      descripcionCorta: "1500W circular saw with a 7-1/4 inch blade.",
+      descripcionLarga:
+        "A 1500W circular saw with a 7-1/4 inch carbide blade, depth and bevel adjustment, and a dust port. Built for fast, straight cuts in wood.",
+      precio: 99.0,
+      stock: 10,
+      attributes: { power: "1500W", blade: "7-1/4 in", voltage: "120V" },
+      categorySlug: "power-tools",
+      images: ["https://placehold.co/600x400?text=Circular+Saw"],
+    },
+    {
+      nombre: 'Adjustable Wrench 10"',
+      slug: "adjustable-wrench-10in",
+      descripcionCorta: "10 inch chrome vanadium adjustable wrench.",
+      descripcionLarga:
+        "A durable 10 inch adjustable wrench forged from chrome vanadium steel, with a smooth worm gear and a comfortable grip for everyday tightening jobs.",
+      precio: 18.5,
+      stock: 60,
+      attributes: { size: "10 in", material: "Chrome Vanadium" },
+      categorySlug: "hand-tools",
+      images: [
+        "https://placehold.co/600x400?text=Adjustable+Wrench+1",
+        "https://placehold.co/600x400?text=Adjustable+Wrench+2",
+      ],
+    },
+    {
+      nombre: "Wood Chisel Set 4pc",
+      slug: "wood-chisel-set-4pc",
+      descripcionCorta: "Four-piece wood chisel set with CR-V blades.",
+      descripcionLarga:
+        "A four-piece wood chisel set with hardened chrome vanadium blades and wooden handles. Includes 1/4, 1/2, 3/4, and 1 inch sizes for joinery and carving.",
+      precio: 34.75,
+      stock: 25,
+      attributes: { pieces: "4", blade: "CR-V", handle: "Wood" },
+      categorySlug: "hand-tools",
+      images: ["https://placehold.co/600x400?text=Wood+Chisel+Set"],
+    },
+    {
+      nombre: 'Spirit Level 24"',
+      slug: "spirit-level-24in",
+      descripcionCorta: "24 inch aluminum spirit level with three vials.",
+      descripcionLarga:
+        "A 24 inch aluminum spirit level with three vials (horizontal, vertical, and 45 degrees) and shock-absorbing end caps for accurate leveling on any job.",
+      precio: 21.99,
+      stock: 30,
+      attributes: { length: "24 in", accuracy: "±0.5mm/m", material: "Aluminum" },
+      categorySlug: "measuring",
+      images: ["https://placehold.co/600x400?text=Spirit+Level"],
+    },
+    {
+      nombre: "Digital Caliper 150mm",
+      slug: "digital-caliper-150mm",
+      descripcionCorta: "150mm digital caliper with 0.01mm resolution.",
+      descripcionLarga:
+        "A 150mm digital caliper with a 0.01mm resolution and an easy-to-read LCD. Measures inside, outside, depth, and step dimensions with a hardened stainless steel body.",
+      precio: 27.4,
+      stock: 18,
+      attributes: { range: "150mm", resolution: "0.01mm" },
+      categorySlug: "measuring",
+      images: [
+        "https://placehold.co/600x400?text=Digital+Caliper+1",
+        "https://placehold.co/600x400?text=Digital+Caliper+2",
+      ],
+    },
   ];
 
   for (const product of productsData) {
