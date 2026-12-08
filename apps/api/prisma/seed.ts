@@ -68,8 +68,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { power: "850W", voltage: "120V", battery: "20V" },
       categorySlug: "power-tools",
       images: [
-        "https://picsum.photos/seed/Cordless+Drill+1/600/400",
-        "https://picsum.photos/seed/Cordless+Drill+2/600/400",
+        "https://upload.wikimedia.org/wikipedia/commons/5/5c/Cordless_Drill_-_unbranded.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Cordless_drill_Metabo_BS_14%2C4_Li.JPG/960px-Cordless_drill_Metabo_BS_14%2C4_Li.JPG",
       ],
     },
     {
@@ -82,7 +82,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 8,
       attributes: { power: "300W", voltage: "120V", speed: "12000 OPM" },
       categorySlug: "power-tools",
-      images: ["https://picsum.photos/seed/Orbit+Sander/600/400"],
+      images: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Random_orbit_sander.jpg/960px-Random_orbit_sander.jpg"],
     },
     {
       nombre: "Claw Hammer 16oz",
@@ -95,8 +95,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { weight: "16oz", handle: "Rubber", head: "Forged Steel" },
       categorySlug: "hand-tools",
       images: [
-        "https://picsum.photos/seed/Claw+Hammer+1/600/400",
-        "https://picsum.photos/seed/Claw+Hammer+2/600/400",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Claw-hammer.jpg/960px-Claw-hammer.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Claw_hammer_2.jpg/960px-Claw_hammer_2.jpg",
       ],
     },
     {
@@ -109,7 +109,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 22,
       attributes: { range: "40m", precision: "±2mm", display: "Backlit" },
       categorySlug: "measuring",
-      images: ["https://picsum.photos/seed/Laser+Measure/600/400"],
+      images: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2024-09-14_PA_Laser_Rangefinder_001.jpg/960px-2024-09-14_PA_Laser_Rangefinder_001.jpg"],
     },
     {
       nombre: "Angle Grinder 900W",
@@ -122,8 +122,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { power: "900W", disc: "115mm", voltage: "120V" },
       categorySlug: "power-tools",
       images: [
-        "https://picsum.photos/seed/Angle+Grinder+1/600/400",
-        "https://picsum.photos/seed/Angle+Grinder+2/600/400",
+        "https://upload.wikimedia.org/wikipedia/commons/a/ab/Angle_Grinder_-_unbranded.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/AngleGrinder.jpg/960px-AngleGrinder.jpg",
       ],
     },
     {
@@ -136,7 +136,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 10,
       attributes: { power: "1500W", blade: "7-1/4 in", voltage: "120V" },
       categorySlug: "power-tools",
-      images: ["https://picsum.photos/seed/Circular+Saw/600/400"],
+      images: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/DeWalt_circular_saw_in_use.jpg/960px-DeWalt_circular_saw_in_use.jpg"],
     },
     {
       nombre: 'Adjustable Wrench 10"',
@@ -149,8 +149,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { size: "10 in", material: "Chrome Vanadium" },
       categorySlug: "hand-tools",
       images: [
-        "https://picsum.photos/seed/Adjustable+Wrench+1/600/400",
-        "https://picsum.photos/seed/Adjustable+Wrench+2/600/400",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Adjustable_spanner_2016-05-24.jpg/960px-Adjustable_spanner_2016-05-24.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Chrome_Vanadium_Adjustable_Wrench.jpg/960px-Chrome_Vanadium_Adjustable_Wrench.jpg",
       ],
     },
     {
@@ -163,7 +163,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 25,
       attributes: { pieces: "4", blade: "CR-V", handle: "Wood" },
       categorySlug: "hand-tools",
-      images: ["https://picsum.photos/seed/Wood+Chisel+Set/600/400"],
+      images: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Selection_of_wood_chisels_01.jpg/960px-Selection_of_wood_chisels_01.jpg"],
     },
     {
       nombre: 'Spirit Level 24"',
@@ -175,7 +175,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 30,
       attributes: { length: "24 in", accuracy: "±0.5mm/m", material: "Aluminum" },
       categorySlug: "measuring",
-      images: ["https://picsum.photos/seed/Spirit+Level/600/400"],
+      images: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Tool-level.jpg/960px-Tool-level.jpg"],
     },
     {
       nombre: "Digital Caliper 150mm",
@@ -188,8 +188,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { range: "150mm", resolution: "0.01mm" },
       categorySlug: "measuring",
       images: [
-        "https://picsum.photos/seed/Digital+Caliper+1/600/400",
-        "https://picsum.photos/seed/Digital+Caliper+2/600/400",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2020_Suwmiarka_cyfrowa.jpg/960px-2020_Suwmiarka_cyfrowa.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Messschieber.jpg/960px-Messschieber.jpg",
       ],
     },
   ];
