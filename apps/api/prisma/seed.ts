@@ -68,8 +68,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { power: "850W", voltage: "120V", battery: "20V" },
       categorySlug: "power-tools",
       images: [
-        "https://placehold.co/600x400?text=Cordless+Drill+1",
-        "https://placehold.co/600x400?text=Cordless+Drill+2",
+        "https://picsum.photos/seed/Cordless+Drill+1/600/400",
+        "https://picsum.photos/seed/Cordless+Drill+2/600/400",
       ],
     },
     {
@@ -82,7 +82,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 8,
       attributes: { power: "300W", voltage: "120V", speed: "12000 OPM" },
       categorySlug: "power-tools",
-      images: ["https://placehold.co/600x400?text=Orbit+Sander"],
+      images: ["https://picsum.photos/seed/Orbit+Sander/600/400"],
     },
     {
       nombre: "Claw Hammer 16oz",
@@ -95,8 +95,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { weight: "16oz", handle: "Rubber", head: "Forged Steel" },
       categorySlug: "hand-tools",
       images: [
-        "https://placehold.co/600x400?text=Claw+Hammer+1",
-        "https://placehold.co/600x400?text=Claw+Hammer+2",
+        "https://picsum.photos/seed/Claw+Hammer+1/600/400",
+        "https://picsum.photos/seed/Claw+Hammer+2/600/400",
       ],
     },
     {
@@ -109,7 +109,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 22,
       attributes: { range: "40m", precision: "±2mm", display: "Backlit" },
       categorySlug: "measuring",
-      images: ["https://placehold.co/600x400?text=Laser+Measure"],
+      images: ["https://picsum.photos/seed/Laser+Measure/600/400"],
     },
     {
       nombre: "Angle Grinder 900W",
@@ -122,8 +122,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { power: "900W", disc: "115mm", voltage: "120V" },
       categorySlug: "power-tools",
       images: [
-        "https://placehold.co/600x400?text=Angle+Grinder+1",
-        "https://placehold.co/600x400?text=Angle+Grinder+2",
+        "https://picsum.photos/seed/Angle+Grinder+1/600/400",
+        "https://picsum.photos/seed/Angle+Grinder+2/600/400",
       ],
     },
     {
@@ -136,7 +136,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 10,
       attributes: { power: "1500W", blade: "7-1/4 in", voltage: "120V" },
       categorySlug: "power-tools",
-      images: ["https://placehold.co/600x400?text=Circular+Saw"],
+      images: ["https://picsum.photos/seed/Circular+Saw/600/400"],
     },
     {
       nombre: 'Adjustable Wrench 10"',
@@ -149,8 +149,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { size: "10 in", material: "Chrome Vanadium" },
       categorySlug: "hand-tools",
       images: [
-        "https://placehold.co/600x400?text=Adjustable+Wrench+1",
-        "https://placehold.co/600x400?text=Adjustable+Wrench+2",
+        "https://picsum.photos/seed/Adjustable+Wrench+1/600/400",
+        "https://picsum.photos/seed/Adjustable+Wrench+2/600/400",
       ],
     },
     {
@@ -163,7 +163,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 25,
       attributes: { pieces: "4", blade: "CR-V", handle: "Wood" },
       categorySlug: "hand-tools",
-      images: ["https://placehold.co/600x400?text=Wood+Chisel+Set"],
+      images: ["https://picsum.photos/seed/Wood+Chisel+Set/600/400"],
     },
     {
       nombre: 'Spirit Level 24"',
@@ -175,7 +175,7 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       stock: 30,
       attributes: { length: "24 in", accuracy: "±0.5mm/m", material: "Aluminum" },
       categorySlug: "measuring",
-      images: ["https://placehold.co/600x400?text=Spirit+Level"],
+      images: ["https://picsum.photos/seed/Spirit+Level/600/400"],
     },
     {
       nombre: "Digital Caliper 150mm",
@@ -188,8 +188,8 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
       attributes: { range: "150mm", resolution: "0.01mm" },
       categorySlug: "measuring",
       images: [
-        "https://placehold.co/600x400?text=Digital+Caliper+1",
-        "https://placehold.co/600x400?text=Digital+Caliper+2",
+        "https://picsum.photos/seed/Digital+Caliper+1/600/400",
+        "https://picsum.photos/seed/Digital+Caliper+2/600/400",
       ],
     },
   ];
