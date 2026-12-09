@@ -192,6 +192,154 @@ async function seedProducts(categoryIds: Record<string, string>): Promise<void> 
         "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Messschieber.jpg/960px-Messschieber.jpg",
       ],
     },
+    {
+      nombre: "Jigsaw 700W",
+      slug: "jigsaw-700w",
+      descripcionCorta: "700W jigsaw with variable speed and orbital action.",
+      descripcionLarga:
+        "A 700W jigsaw with variable speed control, orbital action, and tool-free blade change. Cuts wood, plastic, and metal with precision.",
+      precio: 64.9,
+      stock: 14,
+      attributes: { power: "700W", stroke: "26mm", voltage: "120V" },
+      categorySlug: "power-tools",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Makita_DJV181.jpg/960px-Makita_DJV181.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Black_and_Decker_JS600_loaded.jpg/960px-Black_and_Decker_JS600_loaded.jpg",
+      ],
+    },
+    {
+      nombre: "Heat Gun 2000W",
+      slug: "heat-gun-2000w",
+      descripcionCorta: "2000W heat gun with adjustable temperature.",
+      descripcionLarga:
+        "A 2000W heat gun with adjustable temperature from 50 to 600°C and two airflow settings. Ideal for stripping paint, shrinking tubing, and drying.",
+      precio: 39.99,
+      stock: 20,
+      attributes: { power: "2000W", temperature: "50-600C", airflow: "2 speeds" },
+      categorySlug: "power-tools",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Einhell_TH-HA_2000.JPG/960px-Einhell_TH-HA_2000.JPG",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Hot_air_gun_%281%29.jpg/960px-Hot_air_gun_%281%29.jpg",
+      ],
+    },
+    {
+      nombre: "Rotary Tool Kit 300W",
+      slug: "rotary-tool-kit-300w",
+      descripcionCorta: "300W rotary tool kit with accessories and flex shaft.",
+      descripcionLarga:
+        "A 300W rotary tool kit with variable speed up to 35000 RPM, a flex shaft, and 80 accessories for cutting, grinding, polishing, and engraving.",
+      precio: 45.5,
+      stock: 16,
+      attributes: { power: "300W", speed: "10000-35000 RPM", accessories: "80" },
+      categorySlug: "power-tools",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Dremel_4200_-_2018-01-31_%283%29.jpg/960px-Dremel_4200_-_2018-01-31_%283%29.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Jewellery_rotary_tools_in_G%C3%A5seberg.jpg/960px-Jewellery_rotary_tools_in_G%C3%A5seberg.jpg",
+      ],
+    },
+    {
+      nombre: "Cordless Impact Driver 18V",
+      slug: "impact-driver-18v",
+      descripcionCorta: "18V cordless impact driver with two batteries.",
+      descripcionLarga:
+        "An 18V cordless impact driver delivering high torque for driving large screws and bolts. Includes two batteries, a charger, and a bit set.",
+      precio: 119.0,
+      stock: 11,
+      attributes: { voltage: "18V", torque: "180 Nm", battery: "2 x 2.0Ah" },
+      categorySlug: "power-tools",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/HiKOKI_cordless_impact_driver_WH36DC.jpg/960px-HiKOKI_cordless_impact_driver_WH36DC.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/ImpactDriverWithBits.png/960px-ImpactDriverWithBits.png",
+      ],
+    },
+    {
+      nombre: "Screwdriver Set 12pc",
+      slug: "screwdriver-set-12pc",
+      descripcionCorta: "12-piece screwdriver set with Phillips, flat and Torx tips.",
+      descripcionLarga:
+        "A 12-piece screwdriver set with hardened tips (Phillips, flat, and Torx) and ergonomic handles for comfortable, secure turning.",
+      precio: 27.99,
+      stock: 40,
+      attributes: { pieces: "12", tips: "Phillips/Flat/Torx", handle: "Ergonomic" },
+      categorySlug: "hand-tools",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Screwdriver_set_with_great_variety_of_bits_and_ratchet_screwdriver.jpg/960px-Screwdriver_set_with_great_variety_of_bits_and_ratchet_screwdriver.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Precision_Screwdriver_Set_1.jpg/960px-Precision_Screwdriver_Set_1.jpg",
+      ],
+    },
+    {
+      nombre: "Pliers Set 3pc",
+      slug: "pliers-set-3pc",
+      descripcionCorta: "Three-piece pliers set: combination, long-nose and side cutter.",
+      descripcionLarga:
+        "A three-piece pliers set including combination pliers, long-nose pliers, and side cutters. Forged chrome vanadium steel with comfort grips.",
+      precio: 32.4,
+      stock: 28,
+      attributes: { pieces: "3", types: "Combination/Long-nose/Side cutter", material: "CR-V" },
+      categorySlug: "hand-tools",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Tool-pliers.jpg/960px-Tool-pliers.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Various_types_of_pliers_on_display_in_German_hardware_store%2C_2023.jpg/960px-Various_types_of_pliers_on_display_in_German_hardware_store%2C_2023.jpg",
+      ],
+    },
+    {
+      nombre: "Retractable Utility Knife",
+      slug: "utility-knife",
+      descripcionCorta: "Retractable utility knife with SK5 blades.",
+      descripcionLarga:
+        "A retractable utility knife with a durable aluminum body and SK5 blades. Quick blade change and a belt clip for everyday cutting tasks.",
+      precio: 12.9,
+      stock: 55,
+      attributes: { blade: "SK5", body: "Aluminum", retractable: "true" },
+      categorySlug: "hand-tools",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Stanley_quick-change_utility_knife.jpg/960px-Stanley_quick-change_utility_knife.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Sheffield_utility_knife%2C_open.jpg/960px-Sheffield_utility_knife%2C_open.jpg",
+      ],
+    },
+    {
+      nombre: "Tape Measure 5m",
+      slug: "tape-measure-5m",
+      descripcionCorta: "5m retractable tape measure with a 25mm blade.",
+      descripcionLarga:
+        "A 5m retractable tape measure with a 25mm-wide blade, metric and imperial markings, and a locking mechanism with belt clip.",
+      precio: 14.75,
+      stock: 50,
+      attributes: { length: "5m", width: "25mm", units: "Metric/Imperial" },
+      categorySlug: "measuring",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Blue_tape_measure.jpg/960px-Blue_tape_measure.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Measuring-tape.jpg/960px-Measuring-tape.jpg",
+      ],
+    },
+    {
+      nombre: "Cross-Line Laser Level",
+      slug: "laser-level-crossline",
+      descripcionCorta: "Self-leveling cross-line laser level with 15m range.",
+      descripcionLarga:
+        "A self-leveling cross-line laser level projecting horizontal and vertical lines up to 15m. Includes a magnetic bracket and carrying case.",
+      precio: 58.0,
+      stock: 12,
+      attributes: { range: "15m", accuracy: "±3mm/10m", selfLeveling: "true" },
+      categorySlug: "measuring",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Magnetic_spirit_levels_and_receiver_of_a_rotary_laser_level.jpg/960px-Magnetic_spirit_levels_and_receiver_of_a_rotary_laser_level.jpg",
+      ],
+    },
+    {
+      nombre: "Infrared Thermometer",
+      slug: "infrared-thermometer",
+      descripcionCorta: "Handheld infrared thermometer, -50 to 380°C.",
+      descripcionLarga:
+        "A handheld infrared thermometer measuring -50 to 380°C without contact. Backlit display, laser targeting, and adjustable emissivity.",
+      precio: 36.9,
+      stock: 22,
+      attributes: { range: "-50 to 380C", emissivity: "0.95", display: "Backlit" },
+      categorySlug: "measuring",
+      images: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Infrared_Thermometer_Handheld_Gun.jpg/960px-Infrared_Thermometer_Handheld_Gun.jpg",
+      ],
+    },
   ];
 
   for (const product of productsData) {
